@@ -8,11 +8,11 @@ A supervised machine learning project that predicts the **price range of a mobil
 ![XGBoost](https://img.shields.io/badge/Library-XGBoost-189AB4?style=flat-square)
 ![Task](https://img.shields.io/badge/Task-Multiclass%20Classification-6A5ACD?style=flat-square)
 
-## 📦 Dataset
+## Dataset
 
 The data is hosted on Kaggle and is not stored in this repository:
 
-👉 [Mobile Price Range on Kaggle](https://www.kaggle.com/datasets/mbsoroush/mobile-price-range)
+[Mobile Price Range on Kaggle](https://www.kaggle.com/datasets/mbsoroush/mobile-price-range)
 
 | File | Rows | Columns | Notes |
 |------|:----:|:-------:|-------|
@@ -31,7 +31,7 @@ There are **no missing values**, and the four price classes are perfectly balanc
 | **Connectivity** | `blue` (Bluetooth), `wifi`, `three_g`, `four_g`, `dual_sim` |
 | **Body & battery life** | `m_dep` (depth, cm), `mobile_wt`, `talk_time` |
 
-## 🔄 Workflow
+## Workflow
 
 1. **Data checks:** types, unique values, and null counts for both files.
 2. **EDA:** counts and shares of the categorical features, a pair plot colored by price range, distribution and box plots for every numeric feature, count plots against price range, and a correlation heatmap.
@@ -41,7 +41,7 @@ There are **no missing values**, and the four price classes are perfectly balanc
 6. **Ensembles:** Voting, Bagging, AdaBoost, Gradient Boosting, and XGBoost.
 7. **Prediction:** the best model labels the 1,000 unlabeled phones, with names for each price range.
 
-## 🔍 What Drives Price?
+## What Drives Price?
 
 The correlation heatmap shows one dominant feature:
 
@@ -55,7 +55,7 @@ The correlation heatmap shows one dominant feature:
 
 Among the features themselves, the strongest links are `fc`–`pc` (0.64), `three_g`–`four_g` (0.58), `px_height`–`px_width` (0.51), and `sc_h`–`sc_w` (0.51).
 
-## 📊 Results
+## Results
 
 Test accuracy and macro-F1, plus 10-fold cross-validation accuracy:
 
@@ -75,7 +75,7 @@ Test accuracy and macro-F1, plus 10-fold cross-validation accuracy:
 
 All splits are stratified. Cross-validation setups vary slightly between rows (see the notebook).
 
-### 🏆 Best model: Improved SVM
+### Best model: Improved SVM
 
 A linear-kernel SVM (`C=10`) scored 97.5% on 400 held-out phones, with consistent performance across all four classes:
 
@@ -88,11 +88,11 @@ A linear-kernel SVM (`C=10`) scored 97.5% on 400 held-out phones, with consisten
 
 A linear kernel winning suggests the price classes are largely linearly separable in feature space, helped by how strongly `ram` tracks price. The ensembles reach about 91 to 93%, and the tree models are the weakest.
 
-## 🔮 Predicting New Phones
+## Predicting New Phones
 
 The tuned SVM predicts a price range for each of the 1,000 phones in `test.csv`. The predictions are mapped to readable names (`Low Cost`, `Medium Cost`, `High Cost`, `Very High Cost`) and appended to the feature table. The test file has no labels, so these predictions can't be scored.
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```
 MobilePricePrediction/
@@ -100,7 +100,7 @@ MobilePricePrediction/
 └── README.md
 ```
 
-## 🚀 Getting Started
+## Getting Started
 
 1. Clone the repository:
    ```bash
@@ -123,7 +123,7 @@ MobilePricePrediction/
    jupyter notebook mobile-price-prediction.ipynb
    ```
 
-## 🎯 Learning Objectives
+## Learning Objectives
 
 - Explore which features influence price with correlation analysis and visualization
 - Compare tree-based and margin-based classifiers on a balanced multiclass problem
@@ -131,3 +131,7 @@ MobilePricePrediction/
 - Evaluate multiclass models with confusion matrices, per-class metrics, and ROC curves
 - Combine models with voting, bagging, and boosting
 - Apply a trained model to new, unlabeled data
+
+## License
+
+This project is licensed under the GNU Affero General Public License v3.0 (AGPL-3.0). See the [LICENSE](LICENSE) file for details.
